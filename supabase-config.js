@@ -1,2 +1,2 @@
 window.SUPABASE_URL = sb_publishable_D0xCixWSij0jjnnbF0BchA_7ehPnP8G;
-window.SUPABASE_ANON_KEY = ;";
+window.SUPABASE_ANON_KEY = sb_secret_n1m1n9lduaccyg7AEXxeww_60KbPgs1;";
