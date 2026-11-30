@@ -76,6 +76,16 @@ function pass(){
 document.getElementById('result').innerText="Feladat kihagyva. Jöhet a következő dobás!";
 }
 </script>
-</body>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase-config.js"></script>
+
+<script>
+  window.supabaseClient = window.supabase.createClient(
+    window.SUPABASE_URL,
+    window.SUPABASE_ANON_KEY
+  );
+
+  console.log("Supabase kapcsolat betöltve");
+</script></body>
   </html>
   
