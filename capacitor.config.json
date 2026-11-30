@@ -1,0 +1,7 @@
+
+{
+  "appId": "hu.titkosvagyak.app",
+  "appName": "TITKOS VÁGYAK",
+  "webDir": "www",
+  "bundledWebRuntime": false
+}
