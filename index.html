@@ -86,6 +86,29 @@ document.getElementById('result').innerText="Feladat kihagyva. Jöhet a követke
   );
 
   console.log("Supabase kapcsolat betöltve");
-</script></body>
+</script><script>
+(async function () {
+  const status = document.createElement("p");
+  status.textContent = "Supabase-kapcsolat ellenőrzése...";
+  status.style.cssText =
+    "padding:12px;text-align:center;font-weight:bold;";
+  document.body.appendChild(status);
+
+  try {
+    const { error } = await window.supabaseClient
+      .from("game_rooms")
+      .select("id")
+      .limit(1);
+
+    if (error) throw error;
+
+    status.textContent = "ONLINE ADATBÁZIS: KAPCSOLÓDVA";
+    status.style.color = "green";
+  } catch (error) {
+    status.textContent = "KAPCSOLÓDÁSI HIBA: " + error.message;
+    status.style.color = "red";
+  }
+})();
+  </script></body>
   </html>
   
