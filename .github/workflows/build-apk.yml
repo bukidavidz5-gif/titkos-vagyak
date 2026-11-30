@@ -7,9 +7,16 @@ on:
     branches:
       - main
 
+permissions:
+  contents: read
+
 jobs:
   build:
     runs-on: ubuntu-latest
+
+    env:
+      ANDROID_HOME: /usr/local/lib/android/sdk
+      ANDROID_SDK_ROOT: /usr/local/lib/android/sdk
 
     steps:
       - name: Forras letoltese
@@ -26,13 +33,17 @@ jobs:
           distribution: temurin
           java-version: 21
 
-      - name: Android SDK
-        uses: android-actions/setup-android@v3
+      - name: Android SDK ellenorzese
+        run: |
+          echo "$ANDROID_HOME/platform-tools" >> $GITHUB_PATH
+          echo "$ANDROID_HOME/cmdline-tools/latest/bin" >> $GITHUB_PATH
+          ls -la "$ANDROID_HOME"
+          test -d "$ANDROID_HOME/platform-tools"
 
       - name: Fuggosegek telepitese
         run: npm install
 
-      - name: Android platform telepitese
+      - name: Capacitor Android telepitese
         run: npm install @capacitor/android@^7.4.3
 
       - name: Webes alkalmazas epitese
@@ -45,7 +56,10 @@ jobs:
         run: npx cap sync android
 
       - name: APK elkeszitese
-        run: cd android && chmod +x gradlew && ./gradlew assembleDebug
+        run: |
+          cd android
+          chmod +x gradlew
+          ./gradlew assembleDebug
 
       - name: APK mentese
         uses: actions/upload-artifact@v4
