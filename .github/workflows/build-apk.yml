@@ -1,0 +1,55 @@
+
+name: TITKOS VAGYAK Android APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Forras letoltese
+        uses: actions/checkout@v4
+
+      - name: Node telepitese
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Java telepitese
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - name: Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Fuggosegek telepitese
+        run: npm install
+
+      - name: Android platform telepitese
+        run: npm install @capacitor/android@^7.4.3
+
+      - name: Webes alkalmazas epitese
+        run: npm run build
+
+      - name: Android projekt letrehozasa
+        run: npx cap add android
+
+      - name: Android szinkronizalasa
+        run: npx cap sync android
+
+      - name: APK elkeszitese
+        run: cd android && chmod +x gradlew && ./gradlew assembleDebug
+
+      - name: APK mentese
+        uses: actions/upload-artifact@v4
+        with:
+          name: TITKOS-VAGYAK-APK
+          path: android/app/build/outputs/apk/debug/app-debug.apk
+          
