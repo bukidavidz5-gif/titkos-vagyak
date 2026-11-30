@@ -1,0 +1,81 @@
+
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#170910">
+<title>TITKOS VÁGYAK 18+</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#170910;color:#fff0e8;font-family:Arial,sans-serif;text-align:center}
+header{padding:28px 12px;background:linear-gradient(135deg,#290d1c,#651c35)}
+h1{color:#ffb4c5;letter-spacing:3px}
+main{max-width:480px;margin:auto;padding:20px}
+.card{background:#321522;border:1px solid #91435d;border-radius:18px;padding:24px;margin:18px 0}
+button{background:#a52c50;color:white;border:0;border-radius:12px;padding:15px 20px;font-size:17px;margin:7px;width:90%;cursor:pointer}
+button:active{transform:scale(.97)}
+.secondary{background:#583044}
+#dice{font-size:75px;margin:15px}
+#result{font-size:19px;line-height:1.6;min-height:110px}
+small{color:#d9a9b8}
+</style>
+</head>
+<body>
+<header>
+<h1>TITKOS VÁGYAK</h1>
+<p>18+ • KETTESBEN</p>
+</header>
+<main>
+<div class="card">
+<h2>Üdvözöl a közös kaland!</h2>
+<p>Két felnőtt. Egy játék. Hatvan perc.</p>
+<button onclick="startGame()">Játék indítása</button>
+</div>
+<div class="card">
+<h2>🎲 Dobókocka</h2>
+<div id="dice">⚄</div>
+<button onclick="rollDice()">DOBÁS</button>
+<div id="result">Indítsd el a játékot!</div>
+<button class="secondary" onclick="pass()">Feladat kihagyása</button>
+</div>
+<div class="card">
+<h3>Játékidő</h3>
+<div id="timer">60:00</div>
+</div>
+<small>Minden feladat önkéntes. Bármikor megállítható.</small>
+</main>
+<script>
+let started=false,seconds=3600,interval=null;
+const tasks=[
+"Mondd el, mi az a romantikus gesztus, amire régóta vágysz.",
+"Válassz egy közös fantáziát, amiről szívesen beszélgetnétek.",
+"Adj a párodnak egy hosszú, gyengéd csókot, ha mindketten szeretnétek.",
+"Meséld el, melyik közös emléketeket ismételnéd meg.",
+"Kérdezd meg a párodat, milyen érintés esik neki a legjobban.",
+"Találjatok ki együtt egy új, romantikus kihívást."
+];
+function startGame(){
+if(started)return;
+started=true;
+document.getElementById('result').innerText="A játék elkezdődött! Dobj a kockával!";
+interval=setInterval(()=>{
+if(seconds>0){seconds--;document.getElementById('timer').innerText=
+Math.floor(seconds/60)+":"+String(seconds%60).padStart(2,'0')}
+else{clearInterval(interval);document.getElementById('result').innerText="Vége a játéknak!";}
+},1000);
+}
+function rollDice(){
+if(!started){document.getElementById('result').innerText="Előbb indítsd el a játékot!";return;}
+let n=Math.floor(Math.random()*6)+1;
+document.getElementById('dice').innerText=['⚀','⚁','⚂','⚃','⚄','⚅'][n-1];
+let type=n%2===0?"FELADATKÁRTYA":"PÓZKÁRTYA";
+document.getElementById('result').innerHTML="<b>"+n+" – "+type+"</b><br>"+tasks[Math.floor(Math.random()*tasks.length)];
+}
+function pass(){
+document.getElementById('result').innerText="Feladat kihagyva. Jöhet a következő dobás!";
+}
+</script>
+</body>
+  </html>
+  
