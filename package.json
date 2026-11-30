@@ -5,7 +5,7 @@
   "private": true,
   "description": "TITKOS VÁGYAK 18+ magyar páros társasjáték",
   "scripts": {
-    "build": "mkdir -p www && cp index.html www/index.html"
+    "build": "mkdir -p www && cp index.html supabase-config.js www/"
   },
   "dependencies": {
     "@capacitor/core": "^7.4.3"
